@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: crypto-dashboard
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard.py
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
+
+  - type: worker
+    name: crypto-extractor
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python extract.py
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
